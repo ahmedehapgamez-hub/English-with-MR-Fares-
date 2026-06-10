@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منصة English PRO الأكاديمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --royal-blue: #2563eb;
+            --brand-primary: #1d4ed8;
+            --slate-dark: #0f172a;
+            --ambient-glow: rgba(37, 99, 235, 0.12);
+            --gold-accent: #fbbf24;
+            --system-error: #dc2626;
+            --system-success: #10b981;
+            --white: #ffffff;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius-xl: 24px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #070a13;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(29, 78, 216, 0.07) 0px, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 120px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* شاشة الإنترو الاحترافية للموبايل */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #intro-screen.fade-out {
+            transform: translateY(-100%);
+        }
+
+        .intro-content {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .intro-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .intro-title span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        .intro-title .word-1 { animation-delay: 0.2s; color: #ffffff; }
+        .intro-title .word-2 { animation-delay: 0.4s; color: #38bdf8; }
+        .intro-title .word-3 { animation-delay: 0.6s; color: #fbbf24; }
+
+        .loading-wrapper {
+            width: 60%;
+            background: rgba(255, 255, 255, 0.05);
+            height: 4px;
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #fbbf24);
+            animation: loadWidth 1.5s ease-in-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        /* الهيدر الرئيسي مخصص للموبايل */
+        .hero-header {
+            padding: 50px 20px 40px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(7, 10, 19, 1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-badge {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        /* المحتوى الرئيسي وتنسيق السلايدر للموبايل */
+        .main-content {
+            margin-top: 25px;
+            padding: 0;
+        }
+
+        .section-header {
+            text-align: right;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* تحويل الشبكة لـ Slider أفقي ذكي ومريح جداً في اللمس للـ Mobile */
+        .cards-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 10px 20px 25px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; /* إخفاء شريط التمرير للـ Firefox */
+        }
+
+        .cards-grid::-webkit-scrollbar {
+            display: none; /* إخفاء شريط التمرير للـ Chrome و Safari */
+        }
+
+        /* كروت الكورسات معدلة بأبعاد الموبايل */
+        .course-card {
+            flex: 0 0 85%; /* الكارت بياخد مساحة ممتازة وتظهر حافة الكارت اللي بعده عشان تلفت الانتباه */
+            scroll-snap-align: start;
+            background: linear-gradient(135deg, rgba(20, 27, 45, 0.8) 0%, rgba(15, 17, 32, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .course-card.recommended {
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            background: linear-gradient(135deg, rgba(26, 36, 65, 0.9) 0%, rgba(15, 17, 32, 0.95) 100%);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--brand-primary) 100%);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .card-top {
+            padding: 25px 20px 10px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        .card-body {
+            padding: 5px 20px 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .features-list li i {
+            color: var(--system-success);
+            font-size: 0.85rem;
+            margin-top: 3px;
+        }
+
+        /* الهيكل المالي مخصص ومضغوط للموبايل */
+        .pricing-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .price-item:last-child {
+            margin-bottom: 0;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255,255,255,0.08);
+        }
+
+        .p-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .p-value {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .p-value.total {
+            color: #f87171;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .special-note-box {
+            font-size: 0.75rem;
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.03);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            border-right: 3px solid var(--system-error);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--royal-blue) 0%, var(--brand-primary) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* نافذة الحجز متطورة تظهر كـ Bottom Sheet للموبايل */
+        .modal-blur {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 6, 15, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* تظهر دائماً من الأسفل */
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-blur.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .payment-window {
+            background: linear-gradient(135deg, #13192e 0%, #0c0e1a 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: none;
+            border-right: none;
+            width: 100%;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            overflow: hidden;
+            transform: translateY(100%);
+            transition: var(--transition-smooth);
+        }
+
+        .modal-blur.active .payment-window {
+            transform: translateY(0);
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+            color: var(--white);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .window-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .window-body {
+            padding: 20px;
+            max-height: 75vh; /* تضمن عدم خروج الاستمارة عن شاشة الهاتف */
+            overflow-y: auto;
+        }
+
+        .instructions-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .wallet-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #60a5fa;
+            letter-spacing: 1px;
+            margin: 4px 0;
+            display: block;
+        }
+
+        .input-block {
+            margin-bottom: 15px;
+        }
+
+        .input-block label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            outline: none;
+            color: var(--white);
+        }
+
+        .upload-zone {
+            position: relative;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .upload-title {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .upload-zone input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .btn-send-wa {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        /* شريط التواصل السريع المدمج السفلي لسهولة اللمس */
+        .dock-contact-bar {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 10px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 999;
+            border-radius: 100px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        .dock-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #fff;
+        }
+
+        .dock-btn.phone {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dock-btn.whatsapp {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        footer {
+            background-color: #05070e;
+            color: #475569;
+            text-align: center;
+            padding: 30px 20px 40px;
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* Keyframes للأنيميشن */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes loadWidth {
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <h1 class="intro-title">
+                <span class="word-1">English</span><br>
+                <span class="word-2">with</span><br>
+                <span class="word-3">MR Fares</span>
+            </h1>
+            <div class="loading-wrapper">
+                <div class="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="hero-header">
+        <div class="glow-orb"></div>
+        <div class="hero-container">
+            <div class="brand-badge">
+                <i class="fa-solid fa-graduation-cap"></i>Permanent educational system
+            </div>
+            <h1 class="hero-title"><span>English with MR Fares</span></h1>
+            <p class="hero-subtitle">خطوتك المنهجية نحو الاحتراف الأكاديمي والطلاقة اللغوية الشاملة عبر برامج تعليمية متخصصة ومصممة بدقة لتلبية تطلعاتك.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="section-header">
+            <h2 class="section-title">حجز البرامج التدريبية</h2>
+            <p class="section-desc">اسحب لليمين أو اليسار لمشاهدة كافة الخطط المتاحة</p>
+        </div>
+        
+        <div class="cards-grid">
+
+            <div class="course-card">
+                <div class="card-top">
+                    <h3 class="card-title">Mini group</h3>
+                    <span class="card-tag">المجموعات المصغرة والمكثفة</span>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> عدد الطلاب من 5 إلى 10 أفراد لضمان جودة الاستيعاب</li>
+                        <li><i class="fa-solid fa-check"></i> الحصول الفوري على المراجع والكتب الدراسية الحصرية.</li>
+                        <li><i class="fa-solid fa-check"></i> تقارير دورية ومتابعة شخصية لتقييم وتطوير الأداء.</li>
+                    </ul>
+                    <div class="pricing-box">
+                        <div class="price-item"><span class="p-label">الدفعة الأولى:</span><span class="p-value">1500 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">الدفعة المتبقية:</span><span class="p-value">1000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">رسوم الماتريال:</span><span class="p-value">200 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">إجمالي السداد الفوري:</span><span class="p-value total">1700 ج.م</span></div>
+                    </div>
+                    <button class="action-btn" onclick="initiateCheckout('Mini group', 1700)">تقديم طلب حجز المقعد</button>
+                </div>
+            </div>
+
+            <div class="course-card recommended">
+                <div class="card-badge">البرنامج الأكثر اختياراً</div>
+                <div class="card-top">
+                    <h3 class="card-title">Group</h3>
+                    <span class="card-tag">المجموعات العامة التفاعلية</span>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> عدد الطلاب يتراوح من 10 إلى 15 فرداً كحد أقصى.</li>
+                        <li><i class="fa-solid fa-check"></i> الحصول الفوري على المراجع والكتب الدراسية الحصرية.</li>
+                        <li><i class="fa-solid fa-check"></i> بيئة تفاعلية محفزة لإدارة وتطوير المستوي.</li>
+                    </ul>
+                    <div class="pricing-box">
+                        <div class="price-item"><span class="p-label">الدفعة الأولى:</span><span class="p-value">1500 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">الدفعة المتبقية:</span><span class="p-value">1000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">رسوم الماتريال:</span><span class="p-value">200 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">إجمالي السداد الفوري:</span><span class="p-value total">1700 ج.م</span></div>
+                    </div>
+                    <button class="action-btn" onclick="initiateCheckout('Group', 1700)">تقديم طلب حجز المقعد</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <h3 class="card-title">Private</h3>
+                    <span class="card-tag">التوجيه الدراسي الفردي</span>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> برنامج مخصص وشخصي بالكامل يقتصر على فرد إلى 3 أفراد فقط.</li>
+                        <li><i class="fa-solid fa-check"></i> صياغة منهج دراسي مخصص بناءً على متطلبات عملك أو مسارك.</li>
+                        <li><i class="fa-solid fa-check"></i> مرونة تامة في جدولة وتنسيق المحاضرات الأسبوعية.</li>
+                    </ul>
+                    <div class="pricing-box">
+                        <div class="price-item"><span class="p-label">الدفعة الأولى:</span><span class="p-value">2000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">الدفعة المتبقية:</span><span class="p-value">1000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">رسوم الماتريال:</span><span class="p-value">200 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">إجمالي السداد الفوري:</span><span class="p-value total">2200 ج.م</span></div>
+                    </div>
+                    <button class="action-btn" onclick="initiateCheckout('Private', 2200)">تقديم طلب حجز المقعد</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="card-top">
+                    <h3 class="card-title">Special curriculum</h3>
+                    <span class="card-tag">المناهج المخصصة لقطاع الأعمال</span>
+                </div>
+                <div class="card-body">
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> مناهج مخصصه في مجالات مخصصه (كل المجالات )</li>
+                    </ul>
+                    <div class="special-note-box">
+                        <i class="fa-solid fa-circle-exclamation"></i> كورس تعاقدي خاص: لشخصين كحد أقصى، وتوزع القيمة بالتساوي بين الطرفين.
+                    </div>
+                    <div class="pricing-box">
+                        <div class="price-item"><span class="p-label">الدفعة الأولى:</span><span class="p-value">3000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">الدفعة المتبقية:</span><span class="p-value">1000 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">رسوم الماتريال:</span><span class="p-value">200 ج.م</span></div>
+                        <div class="price-item"><span class="p-label">إجمالي السداد الفوري:</span><span class="p-value total">3400 ج.م</span></div>
+                    </div>
+                    <button class="action-btn" onclick="initiateCheckout('Special curriculum', 3400)">تقديم طلب حجز المقعد</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-blur" id="checkoutModal">
+        <div class="payment-window">
+            <div class="window-header">
+                <h3><i class="fa-solid fa-shield-halved"></i> استمارة تسجيل وتأكيد المقعد</h3>
+                <button class="btn-close" onclick="closeCheckout()">&times;</button>
+            </div>
+            
+            <div class="window-body">
+                <div class="instructions-card">
+                    <p style="font-size: 0.8rem; color: #94a3b8; font-weight: 600;">يرجى تحويل الرسوم عبر محفظة فودافون كاش للرقم التالي:</p>
+                    <span class="wallet-number">01028371799</span>
+                    <p style="font-size: 0.8rem; font-weight: 700; color: #60a5fa" id="targetAmountDisplay"></p>
+                </div>
+
+                <form id="bookingForm" onsubmit="processFormSubmission(event)">
+                    <div class="input-block">
+                        <label><i class="fa-regular fa-user"></i> اسم المتعلم  :</label>
+                        <input type="text" id="formName" class="field-input" required placeholder="الاسم رباعياً طِبقاً للهوية الوطنية">
+                    </div>
+                    <div class="input-block">
+                        <label><i class="fa-regular fa-calendar"></i> العمر :</label>
+                        <input type="number" id="formAge" class="field-input" required placeholder="مثال: 22" min="5" max="90">
+                    </div>
+                    <div class="input-block">
+                        <label><i class="fa-solid fa-mobile-screen-button"></i> رقم الهاتف المحمول الخاص بالتحويل:</label>
+                        <input type="tel" id="formSenderPhone" class="field-input" required placeholder="01xxxxxxxxx" pattern="[0-9]{11}">
+                    </div>
+                    <div class="input-block">
+                        <label><i class="fa-regular fa-file-image"></i> اسكرين إثبات تحويل رسوم الباكدج :</label>
+                        <div class="upload-zone">
+                            <span class="upload-title" id="fileStatusLabel"><i class="fa-solid fa-cloud-arrow-up"></i> اضغط هنا لرفع مستند إثبات السداد</span>
+                            <input type="file" accept="image/*" required onchange="handleFileChange(this)">
+                        </div>
+                    </div>
+                    <div class="input-block">
+                        <label><i class="fa-regular fa-comment-dots"></i> ملاحظات إضافية (اختياري):</label>
+                        <textarea id="formNotes" class="field-input" rows="2" placeholder="أي متطلبات خاصة تود إطلاع الإدارة عليها..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-send-wa">
+                        <i class="fa-brands fa-whatsapp"></i> إرسال المستندات وتأكيد الحجز
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dock-contact-bar">
+        <a href="tel:+201203772606" class="dock-btn phone">
+            <i class="fa-solid fa-phone"></i> اتصال مباشر
+        </a>
+        <a href="https://wa.me/+201203772606?text=مرحباً،%20أريد%20الاستفسار%20عن%20باقات%20كورسات%20اللغة%20الإنجليزية" target="_blank" class="dock-btn whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> مراسلة فورية
+        </a>
+    </div>
+
+    <footer>
+        <h3>Designed by Ahmed Ehab : 01028371799</h3>
+    </footer>
+
+    <script>
+        // إخفاء الـ Intro Screen بعد انتهاء التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const intro = document.getElementById('intro-screen');
+                if(intro) {
+                    intro.classList.add('fade-out');
+                }
+            }, 7000); // إخفاء تماماً بعد ثانيتين
+        });
+
+        // تشغيل نافذة الحجز (Modal)
+        function initiateCheckout(courseName, price) {
+            document.getElementById('targetAmountDisplay').innerText = `المبلغ المطلوب سداده لباقة (${courseName}): ${price} ج.م`;
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function handleFileChange(input) {
+            const label = document.getElementById('fileStatusLabel');
+            if (input.files && input.files.length > 0) {
+                label.innerHTML = `<i class="fa-solid fa-check" style="color: #10b981;"></i> تم اختيار الملف: ${input.files[0].name}`;
+            }
+        }
+
+        function processFormSubmission(event) {
+            event.preventDefault();
+            alert('تم استلام طلبك وبانتظار التأكيد الإداري!');
+            closeCheckout();
+        }
+               const checkoutModal = document.getElementById('checkoutModal');
+        const targetAmountDisplay = document.getElementById('targetAmountDisplay');
+        const fileStatusLabel = document.getElementById('fileStatusLabel');
+        
+        let currentPackageName = "";
+        let currentPackagePrice = "";
+
+        function initiateCheckout(packageName, priceValue) {
+            currentPackageName = packageName;
+            currentPackagePrice = priceValue;
+            
+            targetAmountDisplay.innerText = `إجمالي التحويل الحالي: ${priceValue} ج.م`;
+            document.getElementById('bookingForm').reset();
+            fileStatusLabel.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> اضغط هنا لرفع إيصال التحويل';
+            checkoutModal.classList.add('active');
+        }
+
+        function closeCheckout() {
+            checkoutModal.classList.remove('active');
+        }
+
+        function handleFileChange(inputElement) {
+            if (inputElement.files && inputElement.files[0]) {
+                fileStatusLabel.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--whatsapp-green)"></i> تم اختيار الإيصال: ${inputElement.files[0].name}`;
+            }
+        }
+
+        function processFormSubmission(event) {
+            event.preventDefault();
+            
+            const sName = document.getElementById('formName').value;
+            const sAge = document.getElementById('formAge').value;
+            const sSenderPhone = document.getElementById('formSenderPhone').value;
+            const sNotes = document.getElementById('formNotes').value || "لا يوجد ملاحظات";
+            const ticketNumber = '#' + Math.floor(1000 + Math.random() * 9000); 
+
+            // صياغة الرسالة النهائية فائقة الدقة للواتساب
+            const dynamicMessage = `✨ *طلب حجز واشتراك جديد - English PRO* ✨\n\n` +
+                                   `🆔 *رقم المعاملة المرجعي:* ${ticketNumber}\n` +
+                                   `👤 *اسم الطالب:* ${sName}\n` +
+                                   `🎂 *العمر:* ${sAge} سنة\n` +
+                                   `📱 *رقم محفظة التحويل:* ${sSenderPhone}\n` +
+                                   `📦 *المسار التعليمي:* ${currentPackageName}\n` +
+                                   `💵 *المبلغ المطلوب:* ${currentPackagePrice} ج.م\n` +
+                                   `💬 *ملاحظات وتفاصيل:* ${sNotes}\n\n` +
+                                   `⚠️ _برجاء إرفاق صورة إيصال التحويل (Screenshot) أسفل هذه الرسالة مباشرة لإتمام التفعيل._`;
+
+            const whatsappLink = `https://wa.me/+201203772606?text=${encodeURIComponent(dynamicMessage)}`;
+            
+            window.open(whatsappLink, '_blank');
+            closeCheckout();
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+    const intro = document.getElementById('intro-screen');
+    const mainContent = document.getElementById('main-content');
+
+    // تحديد وقت اختفاء الإنترو (3000 ملي ثانية = 3 ثوانٍ)
+    setTimeout(() => {
+        
+        // إضافة كلاس الاختفاء للإنترو
+        intro.classList.add('fade-out');
+        
+        // إظهار المحتوى الرئيسي للموقع
+        mainContent.classList.add('show');
+        
+        // إزالة الإنترو تماماً من الـ DOM بعد انتهاء الحركة عشان ما يتقلش الصفحة
+        setTimeout(() => {
+            intro.style.display = 'none';
+        }, 800); // 800ms نفس مدة الـ transition في الـ CSS
+
+    }, 7000); 
+});
+    </script>
+</body>
+</html>
